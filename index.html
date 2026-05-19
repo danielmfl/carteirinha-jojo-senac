@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carteirinha de Estudante</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="cartaocontainer" id="areaCartao">
+
+        <div class="cartaointerno" id="meuCartao">
+
+            <!-- FACE FRENTE -->
+            <div class="face frente">
+                <div>
+                    <h1>UFPE</h1>
+                    <p>Carteirinha de Estudante</p>
+                </div>
+
+                <div class="corpo-dados">
+                    <h2>Geraldão Severino de Carvalho</h2>
+                    <img class="foto-perfil" src="./imagens/jotarukujo.jpg" alt="Jotarukujo">
+                    <p><span>CPF: 61433902745</span></p>
+                    <p><span>RG: 8.721.72</span></p>
+                    <p><span>Data Nasc: 31/12/2003</span></p>
+                </div>
+            </div>
+
+            <!-- FACE VERSO -->
+            <div class="face verso">
+
+                <!-- Bloco das logos no topo -->
+                <div class="logos-flex">
+                    <img src="./imagens/une.png" alt="une">
+                    <img src="./imagens/ubes.png" alt="ubes">
+                    <img src="./imagens/ANPG.png" alt="ANPG">
+                </div>
+
+                <!-- Bloco de texto da lei no meio -->
+                <div class="texto-central-verso">
+                    <p>Documento padronizado nacionalmente conforme a lei 12.933/2013</p>
+                    <p>Válido em todo território Nacional</p>
+                </div>
+
+                <!-- Rodapé amarelo embaixo -->
+                <div class="footer">
+                    <footer>
+                        <p>2018</p>
+                    </footer>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const cartao = document.getElementById('meuCartao');
+        const areaCartao = document.getElementById('areaCartao'); // Garanta que o ID no HTML e aqui sejam idênticos
+        areaCartao.addEventListener('click', function () {
+            cartao.classList.toggle('girar');
+        });
+    </script>
+
+</body>
+
+</html>

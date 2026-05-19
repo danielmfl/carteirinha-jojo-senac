@@ -1,0 +1,160 @@
+/* ==========================================
+   1. RESET PADRÃO & CONFIGURAÇÕES GERAIS
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Container que centraliza o cartão e cria o ambiente 3D */
+.cartaocontainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    font-family: sans-serif;
+    padding: 20px;
+    perspective: 1000px; /* Crucial: Dá o efeito de profundidade 3D no giro */
+}
+
+/* ==========================================
+   2. ESTRUTURA E ANIMAÇÃO DO CARTÃO (O PAI)
+   ========================================== */
+.cartaointerno {
+    position: relative;
+    width: 450px;                     /* Tamanho fixo em px para não colapsar */
+    height: 340px;                    /* Tamanho fixo em px para não colapsar */
+    transition: transform 0.9s ease-in-out; /* Velocidade do giro */
+    transform-style: preserve-3d;     /* Mantém as faces em um ambiente 3D */
+    cursor: pointer;
+}
+
+/* Classe ativada pelo JavaScript no clique */
+.cartaointerno.girar {
+    transform: rotateY(180deg);       /* Gira o bloco inteiro em 180 graus */
+}
+
+/* ==========================================
+   3. ESTILO COLETIVO DAS FACES (FRENTE E VERSO)
+   ========================================== */
+.face {
+    background-color: #2a7b9b;
+    color: whitesmoke;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;                      /* Ocupa os 450px do pai */
+    height: 100%;                     /* Ocupa os 340px do pai */
+    text-align: center;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;   /* Distribui o conteúdo verticalmente */
+    overflow: hidden;                 /* Garante que os fundos não passem dos cantos arredondados */
+    position: absolute;               /* Sobrepõe a frente e o verso perfeitamente */
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;      /* Oculta a parte de trás da face quando ela vira */
+}
+
+/* ==========================================
+   4. COMPORTAMENTO INDIVIDUAL DAS FACES
+   ========================================== */
+/* A frente começa virada para o usuário */
+.frente {
+    transform: rotateY(0deg);
+    z-index: 2;                       /* Fica por cima na inicialização */
+}
+
+/* O verso já nasce invertido para ficar certo após o giro */
+.verso {
+    transform: rotateY(180deg);
+}
+
+/* ==========================================
+   5. TEXTOS E DETALHES GERAIS
+   ========================================== */
+h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.corpo-dados {
+    margin-top: 10px;
+}
+
+.foto-perfil {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin: 0 auto 10px auto;
+    display: block;
+    object-fit: cover;
+}
+
+span {
+    color: whitesmoke;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* ==========================================
+   6. ELEMENTOS EXCLUSIVOS DO VERSO
+   ========================================== */
+/* Faixa branca com as logos no topo */
+.logos-flex {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: white;
+    margin: -20px -20px 0 -20px;       /* Margem negativa para sangrar até a borda */
+    padding: 15px;
+    height: 75px;
+}
+
+.logos-flex img {
+    width: 60px !important;
+    height: auto;
+}
+
+/* Texto central do verso */
+.texto-central-verso {
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 0 15px;
+}
+
+/* Rodapé Amarelo */
+.footer {
+    background-color: #f1e05a;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    margin: auto 20px -20px -20px;    /* Margem negativa para colar no fundo */
+    width: calc(100% + 40px);          /* Compensa o padding do cartão */
+}
+
+/* Círculo do Ano dentro do rodapé */
+.footer footer p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2a7b9b;
+    border: 2px solid #2a7b9b;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f1e05a;
+}
